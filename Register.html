@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=
+      1.0"
+    />
+    <title>Create Account | VetBoss</title>
+    <style>
+      /*
+         CSS SECTION: CSS CUSTOM PROPERTIES (VARIABLES):root defines reusable variables for colors and values. This makes it easy to maintain consistent design across the site.
+         */
+      :root {
+        --primary-color: #2563eb;
+        --text-color: #1f2937;
+        --light-bg: #f8fafc;
+      }
+      /*
+         CSS SECTION: GLOBAL RESET
+         */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: white;
+        color: var(--text-color);
+      }
+      /*
+         CSS SECTION: LAYOUT
+         */
+      .auth-wrap {
+        display: grid;
+        /*Perfectly centers the card both vertically and horizontally
+            */
+        place-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 2rem;
+        /*Slightly wider than login card to accommodate two-column layout
+            */
+        max-width: 440px;
+        width: 100%;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+      }
+      /*CSS SECTION: HEADER
+         */
+      .header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+      .logo {
+        display: inline-block;
+        width: 60px;
+        height: 60px;
+        background: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        line-height: 60px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+      }
+      .header h1 {
+        margin: 0.5rem 0 0.25rem;
+        font-size: 1.75rem;
+      }
+      .header p {
+        margin: 0;
+        color: #64748b;
+        font-size: 0.95rem;
+      }
+      /*CSS SECTION: FORM
+         */
+      .form {
+        display: grid;
+        gap: 1rem;
+      }
+      .label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+      }
+      .input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.2s;
+      }
+      .input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+      }
+
+      /* Small helper text below password fields.*/
+      .hint {
+        font-size: 0.8rem;
+        color: #64648b;
+        margin: 0.25rem 0 0;
+      }
+
+      .x-small {
+        font-size: 0.85rem;
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      /* CSS SECTION: TWO-COLUMN ROW (First Name + Last)Name) Uses CSS Grid to create a responsive two-column layout. */
+      .row.two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      /*
+      CSS SECTION: TERMS AND CONDITIONS CHECKBOX
+      */
+      .remember {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+      }
+
+      /* CSS SECTION: Buttons
+      */
+      .btn {
+        width: 100%;
+        padding: 0.75rem;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-top: 0.5rem;
+      }
+      .btn:hover {
+        background: #1e40af;
+        transform: translateY(-1px);
+      }
+      .divider {
+        height: 1px;
+        background: #e2e8fe;
+        margin: 1.5rem 0;
+      }
+      .alt {
+        text-align: center;
+        margin: 0;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!--MAIN CONTENT AREA
+        <main> represents the main content of the page..auth-wrap center the registration card on the screen.
+            -->
+    <main class="auth-wrap">
+      <!--
+                REGISTRATION CARD
+                aria-labelledby links this section to the main heading for screen readers.
+                -->
+      <section class="card" aria-labelledby="register-title">
+        <div class="header">
+          <div class="logo" aria-hidden="true">VB</div>
+          <h1 id="register-title">Create your account</h1>
+          <p>Start your journey in minutes</p>
+        </div>
+
+        <!--REGISTRATION FORM
+                    novalidate disables browser's default validation (useful for custom JS validation later) method="post" is used for sending form data securely.-->
+        <form class="form" action="#" method="post" novalidate>
+          <div class="row two">
+            <div>
+              <label class="label" for="firstName">First Name</label>
+              <input
+                class="input"
+                id="firstName"
+                name="firstName"
+                type="text"
+                placeholder="Jane"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Email Field-->
+          <div>
+            <label class="label" for="email">Email</label>
+            <input
+              class="input"
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <!-- Password Field with Hint-->
+          <div>
+            <label class="label" for="password">Password</label>
+            <input
+              class="input"
+              id="password"
+              name="password"
+              type="password"
+              placeholder="At least 8 characters"
+              minlength="8"
+              autocomplete="new-password"
+              required
+            />
+            <p class="hint x-small">
+              Use 8+ characters.Mix letters and numbers for better security.
+            </p>
+          </div>
+
+          <!-- Confirm Password Field -->
+          <div>
+            <label class="label" for="confirm">Password</label>
+            <input
+              class="input"
+              id="confirm"
+              name="confirm"
+              type="password"
+              placeholder="Re-enter your password"
+              minlength="8"
+              required
+            />
+            <p class="hint x-small">
+              Make sure this matches the password above.
+            </p>
+          </div>
+
+          <!-- Terms and Condition Checkbox (Required) -->
+          <label class="remember">
+            <input class="checkbox" type="checkbox" name="terms" required />I
+            agree to the
+            <a href="#" class="x-small" style="margin-left: 6px">Terms</a>
+          </label>
+
+          <!-- Submit Button -->
+          <button class="btn" type="submit">Create Account</button>
+
+          <!-- Visual Divider -->
+          <div class="divider"></div>
+
+          <!-- Link back to login page -->
+          <p class="alt">Already have an account? <a href="#">Log in</a></p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

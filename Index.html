@@ -1,0 +1,412 @@
+\<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Outdoor Living & Landscape Showcase</title>
+    <style>
+      /*universal reset removes inconsistent browser default margins/padding and enforces predictable box sizing
+            */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /*
+            Full-screen hero wrapper; position: relative anchors the absolutely positioned video and has a dark overlay inside it
+            */
+      .hero {
+        position: relative;
+        width: 100%;
+        height: 100vh; /* 100% of the visible browser viewport height */
+        overflow: hidden; /* Clips any video overflow extending beyond the hero container */
+      }
+
+      /*
+            Background video fills the entire hero container behind text content. 
+            */
+      .hero video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        min-width: 100%;
+        object-fit: cover; /* Crops video proportionally without stretching or distortion */
+        z-index: 0; /* Places video on the bottom visual layer */
+      }
+
+      /*
+            Pseudo-element creates a semi-transparent dark tint over the bright video so white text remains readable.
+            */
+      .hero::before {
+        content: ""; /* Required for ::before pseudo-elements to render */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4); /* Black overlay at 40% opacity */
+        z-index: 1; /* Stacks above video (z-index:0) but below hero text (z-index: 2) */
+      }
+
+      /*
+            vertically centers foreground headline, subtext, and buttons inside the hero banner
+            */
+      .hero-content {
+        position: relative;
+        z-index: 2; /* Places interactive text and buttons above the dark overlay */
+        color: white;
+        text-align: center;
+        top: 50%; /* pushes top edge to vertical midpoint */
+        transform: translateY(
+          -50%
+        ); /* Shifts element up by half its own height for true vertical centering */
+        padding: 0 20px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); /* Adds a subtle drop shadow for crisp text contrast */
+      }
+
+      /*
+            Primary hero headline styling using rem units (relative to root font size) 
+            */
+      .hero-content h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      /*
+            Hero supporting subtitle styling
+            */
+      .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      /*
+            Flexbox wrapper aligns action buttons side-by-side with consistent spacing
+            */
+      .button-group {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap; /* Allows buttons to stack cleanly on narrow mobile screens */
+        gap: 20px;
+      }
+
+      /*
+            Pill-shaped translucent call-to-action button
+            */
+      .btn {
+        text-decoration: none; /* Removes default anchor underline */
+        background-color: rgba(255, 255, 255, 0.2);
+        border: 2px solid white;
+        color: white;
+        padding: 10px 25px;
+        font-size: 1.1rem;
+        border-radius: 30px; /* Rounds corners into pill shape */
+        transition: all 0.3s ease; /* Smoothly animates color and background changes on hover */
+      }
+
+      /* Hover state inverts button colors for immediate visual feedback */
+      .btn:hover {
+        background-color: white;
+        color: black;
+      }
+
+      /*
+            Featured services section container with light neutral background and generous vertical breathing room
+            */
+      .card-section {
+        background-color: #f5f5f5;
+        padding: 120px 50px;
+        text-align: center;
+      }
+
+      /* Section heading above the card grid */
+      .card-section h2 {
+        font-size: 2rem;
+        margin-bottom: 40px;
+        color: #333;
+      }
+
+      /* Responsive CSS grid automatically adjusts column court based on available screen width
+            */
+      .card-container {
+        display: grid;
+        /* Columns are at least 250px wide and share extra space equally */
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        justify-content: center;
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto; /* Centers grid horizontally within wide screens */
+      }
+
+      /*
+            Individual service card; start shifted down 40px and invisible (opacity: 0) before scroll reveal
+            */
+      .card {
+        background-color: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden; /* Clips top image corners to match card border-radius */
+        transform: translateY(40px);
+        opacity: 0;
+        transition:
+          transform 0.6s ease,
+          opacity 0.6s ease,
+          box-shadow 0.3s ease;
+      }
+
+      /*
+            Applied dynamically by Javascript when the card scrolls into the viewport
+            */
+      .card.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /*
+            Lifts the card slightly and deepens its shadow when hovered
+            */
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /*
+      Uniform CARD THUMBNAIL SIZING
+      */
+      .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover; /* Prevents image distortion regardless of the original aspect ratio */
+      }
+
+      /*
+      Inner text padding inside each card
+      */
+      .card-content {
+        padding: 20px;
+      }
+
+      /*
+      Card title styling (matches <h3> tags inside .card-content)
+        */
+      .card-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #222;
+      }
+
+      /*
+          Card body description
+        */
+      .card-content p {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 15px;
+      }
+
+      /*
+          Card action button
+        */
+      .card-content a {
+        text-decoration: none;
+        color: white;
+        background-color: #007bff;
+        padding: 10px 20px;
+        border-radius: 5px;
+        display: inline-block; /* Allows top/bottom padding and margins to apply correctly */
+        transition: background-color 0.3s ease;
+      }
+
+      /* 
+        Darkens button blue on hover
+         */
+      .card-content a:hover {
+        background-color: #0056b3;
+      }
+
+      /* full-width dark side footer
+        */
+      .footer {
+        background-color: #000;
+        color: white;
+        width: 100%;
+        padding: 40px 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      /*
+        Constrains footer text width on ultra-wide monitors
+        */
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /*
+        Spacing above footer navigation links
+        */
+      .footer-links {
+        margin-top: 15px;
+      }
+
+      /*
+        Footer anchor styling
+        */
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+
+      /*highlights footer link in blue on hover for visual feedback*/
+      .footer-links a:hover {
+        color: #007bff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HERO SECTION: Full-viewport video banner with headline and navigation buttons-->
+    <section class="hero">
+      <!--Autoplay, muted, leaving background video (muted is required by modern browsers for autoplay)-->
+      <video autoplay muted loop playsinline>
+        <source src="Video/Hero Furniture BG13.mp4" type="video/mp4" />
+        <!-- fallback text displayed only if the user's browser does not support HTML5 video-->
+      </video>
+
+      <!-- Foreground hero text and calls to action (buttons)-->
+      <div class="hero-content">
+        <h1>Your Place for Everything Furniture and Landscape</h1>
+        <p>
+          We design and create an inviting and showcase environment for your
+          gatherings.
+        </p>
+        <div class="button-group">
+          <!-- Internal anchor link (#cards) triggers smooth scrolling down to the services-->
+          <a href="#cards" class="btn">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD SECTION: Response 4-column grid showcasing featured services-->
+    <section id="cards" class="card-section">
+      <h2>Our featured services</h2>
+      <div class="card-container">
+        <!-- Service Card 1 -->
+        <div class="card">
+          <!-- Image path and descriptive alt attribute accessibility-->
+          <img
+            src="Images/Ouside Furniture Card.jpeg.jpg"
+            alt="Shrubs and Plants"
+          />
+          <div class="card-content">
+            <h3>Shrubs and Plants</h3>
+            <p>
+              Curated native greenery and low-maintenance ornamental plantings
+              tailored to your yard.
+            </p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="card">
+          <!-- Image path and descriptive alt attribute accessibility-->
+          <img
+            src="Images/Outside Furniture Card2.jpeg"
+            alt="Backyard Coverings"
+          />
+          <div class="card-content">
+            <h3>Backyard Coverings</h3>
+            <p>
+              Custom pergolas, shade sails, and weather-resistant patio
+              structures built for comfort
+            </p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+
+        <!-- Service Card 3 -->
+        <div class="card">
+          <!-- Image path and descriptive alt attribute accessibility-->
+          <img
+            src="Images/Outside Furniture Card3.jpeg"
+            alt="Ambience and Lighting"
+          />
+          <div class="card-content">
+            <h3>Ambience and Lighting</h3>
+            <p>
+              Warm low-voltage pathway fixtures and accent lighting for evening
+              entertaining.
+            </p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+
+        <!-- Service Card 4 -->
+        <div class="card">
+          <!-- Image path and descriptive alt attribute accessibility-->
+          <img src="Images/Hero Landscaping BG11.jpeg" alt="Walking Pads" />
+          <div class="card-content">
+            <h3>Walking Pads</h3>
+            <p>
+              Natural stone pathways and architectural pavers connecting your
+              outdoor living zones.
+            </p>
+            <a href="#">Read More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER SECTION: Copyright notice and secondary navigation links -->
+    <footer class="footer">
+      <div class="footer-content">
+        <!-- &copy; renders the copyright symbol; <span id="year"> is  populated automatically via JavaScript-->
+        <p>&copy; <span id="year"></span> VetBoss. All Rights Reserved</p>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+    <!-- JAVASCRIPT SECTION: Adds smooth scrolling, scroll-reveal card animations, and dynamic copyright year-->
+    <script>
+      // 1. Smooth scrolling for internal anchor links (any <a> whose href begins with "#")
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href.length > 1) {
+            //Ensures placeholder "#" links do not throw a selector error
+            e.preventDefault(); //Stops instant jump behavior
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth" }); //Glides smoothly to the target section
+            }
+          }
+        });
+      });
+
+      // 2. Card Scroll animation: Reveals each card once its top edge enters the bottom 80% of the screen
+      const cards = document.querySelectorAll((href = "#cards .card"));
+      const revealCards = () => {
+        const triggerBottom = window.innerHeight * 0.8;
+        cards.forEach((card) => {
+          const cardTop = card.getBoundingClientRect().top;
+          if (cardTop < triggerBottom) {
+            card.classList.add("show"); // Triggers the CSS transition to opacity: 1 and translateY(0)
+          }
+        });
+      };
+      window.addEventListener("scroll", revealCards);
+      revealCards(); //Executes once on initial page load so visible cards appear immediately
+
+      //Dynamic Copyright Year: Automatically Inserts tge current 4-digit year into #year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
